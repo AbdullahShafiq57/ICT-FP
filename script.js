@@ -206,3 +206,54 @@ window.addEventListener('scroll', function() {
     progressBar.style.width = scrolled + '%';
   }
 });
+
+
+
+
+// collaboratio SECTION
+
+(function () {
+      const track = document.querySelector('.slide-track');
+      const container = document.querySelector('.clients-slider');
+      if (!track || !container) return;
+
+      // Save original slides markup to reset on resize
+      const originalSlides = Array.from(track.children).map(n => n.cloneNode(true));
+
+      function setup() {
+        // clear track and restore initial slides
+        track.innerHTML = '';
+        originalSlides.forEach(s => track.appendChild(s.cloneNode(true)));
+
+        // Duplicate until track width is at least twice container width
+        const minTotal = container.offsetWidth * 2;
+        let safety = 0;
+        while (track.scrollWidth < minTotal) {
+          originalSlides.forEach(s => track.appendChild(s.cloneNode(true)));
+          if (++safety > 30) break; // safety guard
+        }
+
+        // Ensure one more set for a smooth seam
+        originalSlides.forEach(s => track.appendChild(s.cloneNode(true)));
+
+        // We want the animation to translate by exactly one "set" (the original slides width)
+        const totalWidth = track.scrollWidth;
+        const setWidth = totalWidth / 2;
+
+        // Set CSS variable used in keyframes
+        track.style.setProperty('--scrollWidth', `${setWidth}px`);
+
+        // Calculate duration using pixels-per-second to keep constant speed
+        const pxPerSecond = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--px-per-second')) || 160;
+        const durationSeconds = Math.max(2, setWidth / pxPerSecond);
+        track.style.animationDuration = `${durationSeconds}s`;
+      }
+
+      // Initial setup and on resize
+      window.addEventListener('load', setup);
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(setup, 100);
+      });
+    })();
