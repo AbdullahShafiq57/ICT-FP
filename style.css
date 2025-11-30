@@ -702,7 +702,93 @@ body {
   font-size: 0.85rem;
 }
 
+
+
+
+/* Collaboration Styles */
+:root { --px-per-second: 50; }
+
+    .clients-slider {
+      width: 100%;
+      max-width: 1200px;
+      margin: 2.5rem auto;
+      overflow: hidden;
+      padding: 0.75rem 0;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid var(--border);
+    }
+
+    .slide-track {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      will-change: transform;
+      animation-name: clients-scroll;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      animation-play-state: running; /* no pause on hover */
+    }
+
+    .slide {
+      width: 250px;
+      height: 250px;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      padding: 1.25rem;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 3px solid var(--border);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .slide:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+      border-color: var(--primary);
+    }
+
+    .brand-icon {
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
+      font-weight: 700;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--primary);
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .brand-info h4 { margin: 0; font-size: 15px; font-weight: 700; }
+    .brand-info p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.2; }
+
+    @keyframes clients-scroll {
+      from { transform: translate3d(0,0,0); }
+      to   { transform: translate3d(calc(var(--scrollWidth) * -1), 0, 0); }
+    }
+
+    @media (max-width: 900px) {
+      .slide { min-width: 180px; padding: 0.75rem; }
+      .brand-icon { width: 48px; height: 48px; min-width: 48px; font-size: 18px; }
+    }
+    @media (max-width: 480px) {
+      .slide { min-width: 150px; padding: 0.5rem; }
+      .brand-info h4 { font-size: 13px; }
+      .brand-info p { font-size: 11px; }
+    }
+
+
+
+
 /* Animations */
+
+
 @keyframes slideDown {
   from {
     opacity: 0;
